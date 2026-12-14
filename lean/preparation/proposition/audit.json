@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If n is smaller than k the filtered set is empty. For k positive the origin gives zero.",
+      "clause": "symmetric",
+      "conclusion": "Taking the count of the surviving subsets modulo two is the XOR of all degree k monomials.",
+      "definitions": "The squarefree monomial indexed by a subset is one precisely when all its coordinates are true.",
+      "dependencies": "Finite subsets of Fin n, cardinality and integer reduction modulo two.",
+      "hypotheses": "The subset filter requires cardinality k and each chosen bit true.",
+      "nonvacuity": "For n equal to k and every coordinate true the count is one.",
+      "quantifiers": "Every Boolean input with n coordinates and every fixed positive k.",
+      "scope_and_credit": "Definition 5 and equation (27), page 13 of arXiv 2212.03668v4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty parity is zero and the allowed selected sizes start at one.",
+      "clause": "layers",
+      "conclusion": "The integers summed by layer give precisely the total number of odd parities for that size.",
+      "definitions": "The parity is one exactly when the number of true selected coordinates is odd.",
+      "dependencies": "The odd predicate and finite sums of integer-valued indicators.",
+      "hypotheses": "A single coefficient is shared by the entire layer and the lift is measured in units of pi.",
+      "nonvacuity": "For size one the layer equals the Hamming weight of the input.",
+      "quantifiers": "Each selected size determines the full family of subsets of that size.",
+      "scope_and_credit": "Definition 16 and equations (71) and (72), pages 26 and 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the all-zero input the lift is zero. A selected layer with zero coefficient only increases the count and can be omitted.",
+      "clause": "lift",
+      "conclusion": "Each selected layer contributes n choose i qubits and has its own real coefficient in the phase.",
+      "definitions": "ComputesSym enforces an integer-valued pointwise lift with the required residual class. The binomial sum counts one qubit per selected parity basis.",
+      "dependencies": "Integer casts to the reals and binomial cardinalities of subset families.",
+      "hypotheses": "Each selected size lies in the positive interval up to n. No additive offset occurs.",
+      "nonvacuity": "With k equal to one the layer of size one and unit coefficient computes the required parity.",
+      "quantifiers": "T and the real coefficients are fixed before quantifying over the input. The integer witness may depend on the input.",
+      "scope_and_credit": "Definitions 15 and 16 and Appendix G of de Oliveira, Barbosa and Galvao.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent at degree one is negative one. At degrees two and three it is zero. A positive threshold may be chosen.",
+      "clause": "bound",
+      "conclusion": "The real cost is at least c times n raised to the signed exponent. Bounding every feasible assignment is equivalent to bounding the minimum.",
+      "definitions": "The lower bound uses the floor of the natural quotient k divided by two, then subtraction in the integers.",
+      "dependencies": "Integer powers on the reals and the preceding definitions. The earlier formal result is a reference, not a premise.",
+      "hypotheses": "The claim applies only to deterministic symmetric assignments for n at least N.",
+      "nonvacuity": "Degree one admits the parity construction for arbitrary positive input length, giving an unbounded family of witnesses.",
+      "quantifiers": "For each positive degree choose a fixed positive real c and a natural threshold N, before every input size, selection and coefficient vector.",
+      "scope_and_credit": "Conjecture 2, page 27. Appendix G supplies numerical support. The cited Trureturing result establishes the full claim at the given revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fce78a8557a67f8e152bb5cc3e59efe74b173b142531ebf69ffccfc84096118b",
+  "repository": "lean4human/L4H-20261209-215034-C6C8-SymmetricGHZResourceLowerBound",
+  "reviewer_operation": "site-review-DTEQapDuzX37o6R801J9ZFxuyByCWpF53NR2c1rKvcU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original definitions, the degree threshold and the symmetric restriction are all present. Appendix G supports the interpretation of the binomial cost. The cited Trureturing declaration at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, lines 157 through 172 and 521 through 522, covers the same definitions and full bound. It is separate from the authors' numerical tests.",
+  "source_digest": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c",
+  "target_id": "proposition"
+}
