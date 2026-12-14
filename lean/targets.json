@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5aa094d9de75470c7e3bf230de0e3f8f8e3bb8d5b74e42ce94c1c6ac1639e121",
-      "source": {
-        "revision": "cd6183c7962423550fc10ffedbcbdc153f41d7c4",
-        "path": "README.md",
-        "sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c",
-        "authors": [
-          "Michael de Oliveira",
-          "Luís Soares Barbosa",
-          "Ernesto F. Galvão"
-        ],
-        "locator": "arXiv:2212.03668v4. §4.2, p. 27, Conjecture 2. Complete symmetric functions are defined in §3.1, p. 13, Definition 5 and Eq. (27). The lift and symmetry conditions are in §4.2, pp. 26–27, Definitions 15–16 and Eqs. (70)–(72).",
-        "prior_credit": "De Oliveira, Barbosa, and Galvão give numerical support in Appendix G, pp. 61–62, for input lengths through 345 bits and discuss consistency with the lower bounds for the degree-two complete symmetric Boolean function and AND in §4.2, p. 27. TrureTuring later formalized the full conjecture as D5.S3.Quantum.Contextuality.SymmetricGHZResourceLowerBound.result at the cited revision."
-      },
       "reading": {
         "en": {
           "statement": "For $x\\in\\{0,1\\}^n$, let $C_n^k(x)$ be the XOR of the monomials $\\prod_{j\\in S}x_j$ over all $k$-element subsets $S$ of $[n]=\\{1,\\ldots,n\\}$. This is the complete symmetric Boolean function of degree $k$.\n\nIn non-adaptive measurement-based quantum computation with XOR processing ($\\mathrm{NMQC}_\\oplus$), a symmetric measurement assignment selects a set of sizes $T\\subseteq[n]$ and a real coefficient $a_i$ for each $i\\in T$. For each selected size, it uses all subset parities of that size, with the same coefficient for every subset. In units of $\\pi$, the resulting function is\n$$\ng(x)=\\sum_{i\\in T}a_i\\sum_{\\substack{S\\subseteq[n]\\\\|S|=i}}\\left(\\bigoplus_{j\\in S}x_j\\right).\n$$\nThe assignment evaluates $C_n^k$ deterministically if $g(x)\\in\\mathbb Z$ and $g(x)\\equiv C_n^k(x)\\pmod 2$ for every input $x$. There is one Greenberger–Horne–Zeilinger (GHZ) state qubit per selected parity basis, for a total of $\\sum_{i\\in T}\\binom ni$ qubits.\n\nThe conjecture asserts that for each fixed positive integer $k$ there are a real $c>0$ and a natural number $N$, both depending only on $k$, such that for every $n\\ge N$ and every symmetric assignment that evaluates $C_n^k$ deterministically,\n$$\n\\sum_{i\\in T}\\binom ni\\ \\ge\\ c\\,n^{\\lfloor k/2\\rfloor-1}.\n$$",
@@ -37,7 +23,45 @@
           "title": "德奥利维拉–巴尔博萨–加尔旺猜想 2：对称 GHZ 测量分配的量子比特下界",
           "value": "该下界刻画了同一大小的奇偶校验共用测量时，输入长度和固定代数次数如何限制确定性计算所需的 GHZ 态规模。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The exponent remains signed at degree one, degrees two and three have zero exponent, and the zero vector is included.",
+        "correspondence": {
+          "conclusion": "For each fixed degree the binomial cost of every feasible assignment has the required asymptotic lower bound.",
+          "correspondence": "The finite subset predicates implement the two Boolean sums separately. The threshold and positive multiplier precede the quantifiers on input size and assignments.",
+          "definitions": "The output is the parity of all squarefree monomials of the specified degree. Every selected layer comprises all parities of that size with a shared coefficient.",
+          "hypotheses": "Positive fixed degree, integer lifts agreeing pointwise modulo two, selected sizes between one and n, and no additive constant.",
+          "reviewer": "site-review-DTEQapDuzX37o6R801J9ZFxuyByCWpF53NR2c1rKvcU",
+          "scope": "The original conjecture concerns complete symmetric Boolean functions. The subsequent corollary for arbitrary symmetric families is excluded.",
+          "source_statement": "Conjecture 2 in section 4.2 on page 27 of arXiv 2212.03668v4 concerns the GHZ cost of a complete symmetric function of fixed degree."
+        },
+        "dependencies": "Mathlib finite sets, odd cardinality, integer arithmetic, binomial coefficients and real powers with integer exponent.",
+        "domains": "Finite Boolean vectors, natural sizes, real layer weights, integer pointwise witnesses and a real cost inequality.",
+        "evidence": {
+          "audit_sha256": "f26264de79a85223b6f703f31be3fb5febfe79632148e85014e8441d643c956c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fce78a8557a67f8e152bb5cc3e59efe74b173b142531ebf69ffccfc84096118b"
+        },
+        "nonvacuity": "Degree one admits a unit coefficient on the first parity layer for each positive n.",
+        "preparer": "site-publication-cd6183c7962423550fc10ffedbcbdc153f41d7c4",
+        "reviewer": "site-review-DTEQapDuzX37o6R801J9ZFxuyByCWpF53NR2c1rKvcU",
+        "source_sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c",
+        "target_digest": "5aa094d9de75470c7e3bf230de0e3f8f8e3bb8d5b74e42ce94c1c6ac1639e121"
+      },
+      "source": {
+        "authors": [
+          "Michael de Oliveira",
+          "Luís Soares Barbosa",
+          "Ernesto F. Galvão"
+        ],
+        "locator": "arXiv:2212.03668v4. §4.2, p. 27, Conjecture 2. Complete symmetric functions are defined in §3.1, p. 13, Definition 5 and Eq. (27). The lift and symmetry conditions are in §4.2, pp. 26–27, Definitions 15–16 and Eqs. (70)–(72).",
+        "path": "README.md",
+        "prior_credit": "De Oliveira, Barbosa, and Galvão give numerical support in Appendix G, pp. 61–62, for input lengths through 345 bits and discuss consistency with the lower bounds for the degree-two complete symmetric Boolean function and AND in §4.2, p. 27. TrureTuring later formalized the full conjecture as D5.S3.Quantum.Contextuality.SymmetricGHZResourceLowerBound.result at the cited revision.",
+        "revision": "cd6183c7962423550fc10ffedbcbdc153f41d7c4",
+        "sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c"
+      },
+      "state": "ready",
+      "target_digest": "5aa094d9de75470c7e3bf230de0e3f8f8e3bb8d5b74e42ce94c1c6ac1639e121"
     }
   }
 }
