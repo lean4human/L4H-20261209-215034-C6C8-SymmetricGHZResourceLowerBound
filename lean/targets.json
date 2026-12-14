@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261209-215034-C6C8-SymmetricGHZResourceLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5aa094d9de75470c7e3bf230de0e3f8f8e3bb8d5b74e42ce94c1c6ac1639e121",
+      "source": {
+        "revision": "cd6183c7962423550fc10ffedbcbdc153f41d7c4",
+        "path": "README.md",
+        "sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c",
+        "authors": [
+          "Michael de Oliveira",
+          "Luís Soares Barbosa",
+          "Ernesto F. Galvão"
+        ],
+        "locator": "arXiv:2212.03668v4. §4.2, p. 27, Conjecture 2. Complete symmetric functions are defined in §3.1, p. 13, Definition 5 and Eq. (27). The lift and symmetry conditions are in §4.2, pp. 26–27, Definitions 15–16 and Eqs. (70)–(72).",
+        "prior_credit": "De Oliveira, Barbosa, and Galvão give numerical support in Appendix G, pp. 61–62, for input lengths through 345 bits and discuss consistency with the lower bounds for the degree-two complete symmetric Boolean function and AND in §4.2, p. 27. TrureTuring later formalized the full conjecture as D5.S3.Quantum.Contextuality.SymmetricGHZResourceLowerBound.result at the cited revision."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $x\\in\\{0,1\\}^n$, let $C_n^k(x)$ be the XOR of the monomials $\\prod_{j\\in S}x_j$ over all $k$-element subsets $S$ of $[n]=\\{1,\\ldots,n\\}$. This is the complete symmetric Boolean function of degree $k$.\n\nIn non-adaptive measurement-based quantum computation with XOR processing ($\\mathrm{NMQC}_\\oplus$), a symmetric measurement assignment selects a set of sizes $T\\subseteq[n]$ and a real coefficient $a_i$ for each $i\\in T$. For each selected size, it uses all subset parities of that size, with the same coefficient for every subset. In units of $\\pi$, the resulting function is\n$$\ng(x)=\\sum_{i\\in T}a_i\\sum_{\\substack{S\\subseteq[n]\\\\|S|=i}}\\left(\\bigoplus_{j\\in S}x_j\\right).\n$$\nThe assignment evaluates $C_n^k$ deterministically if $g(x)\\in\\mathbb Z$ and $g(x)\\equiv C_n^k(x)\\pmod 2$ for every input $x$. There is one Greenberger–Horne–Zeilinger (GHZ) state qubit per selected parity basis, for a total of $\\sum_{i\\in T}\\binom ni$ qubits.\n\nThe conjecture asserts that for each fixed positive integer $k$ there are a real $c>0$ and a natural number $N$, both depending only on $k$, such that for every $n\\ge N$ and every symmetric assignment that evaluates $C_n^k$ deterministically,\n$$\n\\sum_{i\\in T}\\binom ni\\ \\ge\\ c\\,n^{\\lfloor k/2\\rfloor-1}.\n$$",
+          "title": "De Oliveira–Barbosa–Galvão Conjecture 2 on qubit lower bounds for symmetric GHZ assignments",
+          "value": "The bound quantifies how the input length and fixed algebraic degree constrain the size of the GHZ resource for deterministic evaluation when all parities of the same size share a measurement."
+        },
+        "zh": {
+          "statement": "设 $x\\in\\{0,1\\}^n$，并令 $[n]=\\{1,\\ldots,n\\}$。对 $[n]$ 的所有 $k$ 元子集 $S$，将单项式 $\\prod_{j\\in S}x_j$ 逐项异或，所得函数 $C_n^k(x)$ 称为 $k$ 次完全对称布尔函数。\n\n在采用异或处理的非自适应基于测量的量子计算模型（$\\mathrm{NMQC}_\\oplus$）中，对称测量分配选定一组子集大小 $T\\subseteq[n]$，并为每个 $i\\in T$ 指定一个实系数 $a_i$。对每个选定的大小，分配使用所有该大小的子集的奇偶校验，同一大小的子集共用系数。以 $\\pi$ 为单位，相应函数为\n$$\ng(x)=\\sum_{i\\in T}a_i\\sum_{\\substack{S\\subseteq[n]\\\\|S|=i}}\\left(\\bigoplus_{j\\in S}x_j\\right).\n$$\n若对每个输入 $x$ 均有 $g(x)\\in\\mathbb Z$ 且 $g(x)\\equiv C_n^k(x)\\pmod 2$，该分配就确定性地计算 $C_n^k$。每个选定的奇偶校验基在格林伯格–霍恩–蔡林格（GHZ）态中占用一个量子比特，总数为 $\\sum_{i\\in T}\\binom ni$。\n\n猜想断言，对每个固定的正整数 $k$，存在仅依赖于 $k$ 的实数 $c>0$ 和自然数 $N$，使得对每个 $n\\ge N$ 及每个能确定性计算 $C_n^k$ 的对称分配，均有\n$$\n\\sum_{i\\in T}\\binom ni\\ \\ge\\ c\\,n^{\\lfloor k/2\\rfloor-1}.\n$$",
+          "title": "德奥利维拉–巴尔博萨–加尔旺猜想 2：对称 GHZ 测量分配的量子比特下界",
+          "value": "该下界刻画了同一大小的奇偶校验共用测量时，输入长度和固定代数次数如何限制确定性计算所需的 GHZ 态规模。"
+        }
+      }
+    }
+  }
 }
