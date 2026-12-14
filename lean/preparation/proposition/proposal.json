@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $x\\in\\{0,1\\}^n$, let $C_n^k(x)$ be the XOR of the monomials $\\prod_{j\\in S}x_j$ over all $k$-element subsets $S$ of $[n]=\\{1,\\ldots,n\\}$. This is the complete symmetric Boolean function of degree $k$.",
+      "id": "symmetric",
+      "lean_fragment": "noncomputable def SymmetricGHZResource.csf (n k : ℕ) (x : Fin n → Bool) : ℤ :=\n  (((Finset.univ : Finset (Finset (Fin n))).filter\n    (fun S => S.card = k ∧ ∀ l ∈ S, x l = true)).card : ℤ) % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In non-adaptive measurement-based quantum computation with XOR processing ($\\mathrm{NMQC}_\\oplus$), a symmetric measurement assignment selects a set of sizes $T\\subseteq[n]$ and a real coefficient $a_i$ for each $i\\in T$. For each selected size, it uses all subset parities of that size, with the same coefficient for every subset. In units of $\\pi$, the resulting function is\n$$\ng(x)=\\sum_{i\\in T}a_i\\sum_{\\substack{S\\subseteq[n]\\\\|S|=i}}\\left(\\bigoplus_{j\\in S}x_j\\right).\n$$",
+      "id": "layers",
+      "lean_fragment": "noncomputable def SymmetricGHZResource.layer (n i : ℕ) (x : Fin n → Bool) : ℤ :=\n  ∑ S ∈ (Finset.univ : Finset (Finset (Fin n))).filter (fun S => S.card = i),\n    (if Odd ((S.filter (fun l => x l = true)).card) then (1 : ℤ) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The assignment evaluates $C_n^k$ deterministically if $g(x)\\in\\mathbb Z$ and $g(x)\\equiv C_n^k(x)\\pmod 2$ for every input $x$. There is one Greenberger–Horne–Zeilinger (GHZ) state qubit per selected parity basis, for a total of $\\sum_{i\\in T}\\binom ni$ qubits.",
+      "id": "lift",
+      "lean_fragment": "def SymmetricGHZResource.ComputesSym (n k : ℕ) (T : Finset ℕ) (a : ℕ → ℝ) : Prop :=\n  (∀ i ∈ T, 1 ≤ i ∧ i ≤ n) ∧ ∀ x : Fin n → Bool, ∃ z : ℤ,\n    (∑ i ∈ T, a i * (SymmetricGHZResource.layer n i x : ℝ)) = z ∧\n      z % 2 = SymmetricGHZResource.csf n k x\n\n/-- One qubit for each parity basis of each selected size. -/\ndef SymmetricGHZResource.qubits (n : ℕ) (T : Finset ℕ) : ℕ :=\n  ∑ i ∈ T, n.choose i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for each fixed positive integer $k$ there are a real $c>0$ and a natural number $N$, both depending only on $k$, such that for every $n\\ge N$ and every symmetric assignment that evaluates $C_n^k$ deterministically,\n$$\n\\sum_{i\\in T}\\binom ni\\ \\ge\\ c\\,n^{\\lfloor k/2\\rfloor-1}.\n$$",
+      "id": "bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ n : ℕ, N ≤ n → ∀ (T : Finset ℕ) (a : ℕ → ℝ),\n      SymmetricGHZResource.ComputesSym n k T a →\n        c * (n : ℝ) ^ (((k / 2 : ℕ) : ℤ) - 1) ≤ (SymmetricGHZResource.qubits n T : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd6183c7962423550fc10ffedbcbdc153f41d7c4",
+  "reading": {
+    "en": {
+      "contribution": "Establish a uniform asymptotic lower bound on GHZ qubits for every deterministic symmetric assignment of each fixed positive degree.",
+      "credit": "Michael de Oliveira, Luís Soares Barbosa and Ernesto F. Galvão formulated Conjecture 2 and tested input lengths through 345 bits. The cited Trureturing declaration gives a later formal proof.",
+      "motivation": "A symmetric measurement uses a full layer of subset parities at once. Its resource cost depends on how many such parities the layer contains.",
+      "statement": "For $x\\in\\{0,1\\}^n$, let $C_n^k(x)$ be the XOR of the monomials $\\prod_{j\\in S}x_j$ over all $k$-element subsets $S$ of $[n]=\\{1,\\ldots,n\\}$. This is the complete symmetric Boolean function of degree $k$.\n\nIn non-adaptive measurement-based quantum computation with XOR processing ($\\mathrm{NMQC}_\\oplus$), a symmetric measurement assignment selects a set of sizes $T\\subseteq[n]$ and a real coefficient $a_i$ for each $i\\in T$. For each selected size, it uses all subset parities of that size, with the same coefficient for every subset. In units of $\\pi$, the resulting function is\n$$\ng(x)=\\sum_{i\\in T}a_i\\sum_{\\substack{S\\subseteq[n]\\\\|S|=i}}\\left(\\bigoplus_{j\\in S}x_j\\right).\n$$\nThe assignment evaluates $C_n^k$ deterministically if $g(x)\\in\\mathbb Z$ and $g(x)\\equiv C_n^k(x)\\pmod 2$ for every input $x$. There is one Greenberger–Horne–Zeilinger (GHZ) state qubit per selected parity basis, for a total of $\\sum_{i\\in T}\\binom ni$ qubits.\n\nThe conjecture asserts that for each fixed positive integer $k$ there are a real $c>0$ and a natural number $N$, both depending only on $k$, such that for every $n\\ge N$ and every symmetric assignment that evaluates $C_n^k$ deterministically,\n$$\n\\sum_{i\\in T}\\binom ni\\ \\ge\\ c\\,n^{\\lfloor k/2\\rfloor-1}.\n$$",
+      "title": "De Oliveira–Barbosa–Galvão Conjecture 2 on qubit lower bounds for symmetric GHZ assignments"
+    },
+    "zh": {
+      "contribution": "为每个固定正次数下的全部确定性对称测量分配建立统一的 GHZ 量子比特渐近下界。",
+      "credit": "Michael de Oliveira、Luís Soares Barbosa 和 Ernesto F. Galvão 提出猜想二，并在至多三百四十五位输入上作数值检验。所引 Trureturing 声明后来给出完整形式化证明。",
+      "motivation": "对称测量一次选入同一大小的全部子集。每层包含的奇偶校验数量决定了该层所需的资源。",
+      "statement": "设 $x\\in\\{0,1\\}^n$，并令 $[n]=\\{1,\\ldots,n\\}$。对 $[n]$ 的所有 $k$ 元子集 $S$，将单项式 $\\prod_{j\\in S}x_j$ 逐项异或，所得函数 $C_n^k(x)$ 称为 $k$ 次完全对称布尔函数。\n\n在采用异或处理的非自适应基于测量的量子计算模型（$\\mathrm{NMQC}_\\oplus$）中，对称测量分配选定一组子集大小 $T\\subseteq[n]$，并为每个 $i\\in T$ 指定一个实系数 $a_i$。对每个选定的大小，分配使用所有该大小的子集的奇偶校验，同一大小的子集共用系数。以 $\\pi$ 为单位，相应函数为\n$$\ng(x)=\\sum_{i\\in T}a_i\\sum_{\\substack{S\\subseteq[n]\\\\|S|=i}}\\left(\\bigoplus_{j\\in S}x_j\\right).\n$$\n若对每个输入 $x$ 均有 $g(x)\\in\\mathbb Z$ 且 $g(x)\\equiv C_n^k(x)\\pmod 2$，该分配就确定性地计算 $C_n^k$。每个选定的奇偶校验基在格林伯格–霍恩–蔡林格（GHZ）态中占用一个量子比特，总数为 $\\sum_{i\\in T}\\binom ni$。\n\n猜想断言，对每个固定的正整数 $k$，存在仅依赖于 $k$ 的实数 $c>0$ 和自然数 $N$，使得对每个 $n\\ge N$ 及每个能确定性计算 $C_n^k$ 的对称分配，均有\n$$\n\\sum_{i\\in T}\\binom ni\\ \\ge\\ c\\,n^{\\lfloor k/2\\rfloor-1}.\n$$",
+      "title": "德奥利维拉–巴尔博萨–加尔旺猜想 2：对称 GHZ 测量分配的量子比特下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215034-C6C8-SymmetricGHZResourceLowerBound",
+  "review_scope": {
+    "boundary_cases": "The exponent remains signed at degree one, degrees two and three have zero exponent, and the zero vector is included.",
+    "correspondence": {
+      "conclusion": "For each fixed degree the binomial cost of every feasible assignment has the required asymptotic lower bound.",
+      "correspondence": "The finite subset predicates implement the two Boolean sums separately. The threshold and positive multiplier precede the quantifiers on input size and assignments.",
+      "definitions": "The output is the parity of all squarefree monomials of the specified degree. Every selected layer comprises all parities of that size with a shared coefficient.",
+      "hypotheses": "Positive fixed degree, integer lifts agreeing pointwise modulo two, selected sizes between one and n, and no additive constant.",
+      "reviewer": "site-review-DTEQapDuzX37o6R801J9ZFxuyByCWpF53NR2c1rKvcU",
+      "scope": "The original conjecture concerns complete symmetric Boolean functions. The subsequent corollary for arbitrary symmetric families is excluded.",
+      "source_statement": "Conjecture 2 in section 4.2 on page 27 of arXiv 2212.03668v4 concerns the GHZ cost of a complete symmetric function of fixed degree."
+    },
+    "dependencies": "Mathlib finite sets, odd cardinality, integer arithmetic, binomial coefficients and real powers with integer exponent.",
+    "domains": "Finite Boolean vectors, natural sizes, real layer weights, integer pointwise witnesses and a real cost inequality.",
+    "nonvacuity": "Degree one admits a unit coefficient on the first parity layer for each positive n.",
+    "preparer": "site-publication-cd6183c7962423550fc10ffedbcbdc153f41d7c4",
+    "reviewer": "site-review-DTEQapDuzX37o6R801J9ZFxuyByCWpF53NR2c1rKvcU",
+    "source_sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c",
+    "target_digest": "5aa094d9de75470c7e3bf230de0e3f8f8e3bb8d5b74e42ce94c1c6ac1639e121"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael de Oliveira",
+      "Luís Soares Barbosa",
+      "Ernesto F. Galvão"
+    ],
+    "locator": "arXiv:2212.03668v4. §4.2, p. 27, Conjecture 2. Complete symmetric functions are defined in §3.1, p. 13, Definition 5 and Eq. (27). The lift and symmetry conditions are in §4.2, pp. 26–27, Definitions 15–16 and Eqs. (70)–(72).",
+    "path": "README.md",
+    "prior_credit": "De Oliveira, Barbosa, and Galvão give numerical support in Appendix G, pp. 61–62, for input lengths through 345 bits and discuss consistency with the lower bounds for the degree-two complete symmetric Boolean function and AND in §4.2, p. 27. TrureTuring later formalized the full conjecture as D5.S3.Quantum.Contextuality.SymmetricGHZResourceLowerBound.result at the cited revision.",
+    "revision": "cd6183c7962423550fc10ffedbcbdc153f41d7c4",
+    "sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c"
+  },
+  "source_digest": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c",
+  "sources": {
+    "README.md": {
+      "sha256": "7c1534ca039897d5527d01d5aaea24c0924b6f812bd30f9d9ab7827f5094242c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nThe definitions follow TrureTuring's SymmetricGHZResourceLowerBound at\n0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\n-/\n\nopen scoped BigOperators\n\n/-- The integer sum of all subset parities of size `i`. -/\nnoncomputable def SymmetricGHZResource.layer (n i : ℕ) (x : Fin n → Bool) : ℤ :=\n  ∑ S ∈ (Finset.univ : Finset (Finset (Fin n))).filter (fun S => S.card = i),\n    (if Odd ((S.filter (fun l => x l = true)).card) then (1 : ℤ) else 0)\n\n/-- The sum modulo two of all squarefree monomials of degree `k`. -/\nnoncomputable def SymmetricGHZResource.csf (n k : ℕ) (x : Fin n → Bool) : ℤ :=\n  (((Finset.univ : Finset (Finset (Fin n))).filter\n    (fun S => S.card = k ∧ ∀ l ∈ S, x l = true)).card : ℤ) % 2\n\n/-- A symmetric assignment with a real coefficient for each selected layer. -/\ndef SymmetricGHZResource.ComputesSym (n k : ℕ) (T : Finset ℕ) (a : ℕ → ℝ) : Prop :=\n  (∀ i ∈ T, 1 ≤ i ∧ i ≤ n) ∧ ∀ x : Fin n → Bool, ∃ z : ℤ,\n    (∑ i ∈ T, a i * (SymmetricGHZResource.layer n i x : ℝ)) = z ∧\n      z % 2 = SymmetricGHZResource.csf n k x\n\n/-- One qubit for each parity basis of each selected size. -/\ndef SymmetricGHZResource.qubits (n : ℕ) (T : Finset ℕ) : ℕ :=\n  ∑ i ∈ T, n.choose i\n\n/-- De Oliveira–Barbosa–Galvão Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ n : ℕ, N ≤ n → ∀ (T : Finset ℕ) (a : ℕ → ℝ),\n      SymmetricGHZResource.ComputesSym n k T a →\n        c * (n : ℝ) ^ (((k / 2 : ℕ) : ℤ) - 1) ≤ (SymmetricGHZResource.qubits n T : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "5aa094d9de75470c7e3bf230de0e3f8f8e3bb8d5b74e42ce94c1c6ac1639e121"
+  },
+  "target_id": "proposition"
+}
